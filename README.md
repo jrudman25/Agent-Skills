@@ -1,2 +1,21 @@
 # Agent-Skills
-The AI agent skills I actually use
+The AI agent skills I actually use. I use Devin Desktop, so these live at `~\.codeium\windsurf\skills`.
+
+### `codebase-review`
+Performs a thorough codebase review covering code quality, security vulnerabilities, performance, and architecture. Does not cover requests about launch, deployment, shipping, or production-readiness verdicts, use `production-ready` for these questions instead. Output is a priority-ordered action list (`TODO.md`) grouped by severity; no code is changed unless specified.
+
+### `find-skills`
+Researches, audits, compares, and recommends installable agent skills. Triggers on asks to find a skill, recommend skills, compare skill options, extend agent capabilities, or decide whether a recurring workflow should become a skill. Skills will not be installed unless requested.
+
+### `frontend-design`
+Aids the creation of distinctive, production-grade frontend interfaces with high design quality. Helps agents generate creative, polished code and UI design that avoids generic AI (or "AI slop") aesthetics. Code will likely be changed unless otherwise specified.
+
+### `grill-me`
+Has an agent ask a flurry of questions to ensure user intent is understood. Will grill the user relentlessly about a plan, decision, or idea. Reduces the likelihood that the user and agent are on different pages and work has to be undone. No code is changed unless directly specified.
+
+### `production-ready`
+Audits a web application for production readiness across correctness, security, privacy, data integrity, reliability, observability, performance, accessibility, public-site integrity, SEO, and operations. This skill is long and will likely burn a lot of usage, so use sparingly and only when you really need to do a thorough production-readiness check. Output is a priority-ordered action list grouped by severity; no code is changed unless directly specified. Output is a priority-ordered action list (`TODO.md`) grouped by severity; no code is changed unless specified.
+
+## License
+
+MIT
