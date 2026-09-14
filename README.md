@@ -16,6 +16,15 @@ Has an agent ask a flurry of questions to ensure user intent is understood. Will
 ### `production-ready`
 Audits a web application for production readiness across correctness, security, privacy, data integrity, reliability, observability, performance, accessibility, public-site integrity, SEO, and operations. This skill is long and will likely burn a lot of usage, so use sparingly and only when you really need to do a thorough production-readiness check. Output is a priority-ordered action list grouped by severity; no code is changed unless directly specified. Output is a priority-ordered action list (`TODO.md`) grouped by severity; no code is changed unless specified.
 
+### `update-docs`
+Update relevant project documentation such as `README.md`, `AGENTS.md`, and `TODO.md` from verified repository state while preserving useful existing content. Will not update application code, only documentation.
+
+### `taste`
+Create or meaningfully change the visual design of brand-heavy web surfaces. Use with `frontend-design`; when modifying an existing surface, also use `redesign`. Is not meant for use with dashboards, admin tools, dense product UI, bug fixes, copy or wiring changes that keep the current design, or nonvisual frontend work. Code may be changed depending on what you ask the agent to do.
+
+### `redesign`
+Guides a frontend redesign of an existing website or application. Aims to upgrade UI without breaking its brand, functionality, routes, analytics, or accessibility. Use with `frontend-design` for all redesigns, and also use `taste` for existing brand-heavy marketing surfaces. Not meant to be used for bug fixes, copy edits, small single-component styling corrections, or nonvisual refactoring that preserves the current interface. Code may be changed depending on what you ask the agent to do.
+
 ## License
 
 MIT
