@@ -1,46 +1,119 @@
 ---
 name: frontend-design
-description: Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples include websites, landing pages, dashboards, React components, HTML/CSS layouts, or when styling/beautifying any web UI). Generates creative, polished code and UI design that avoids generic AI aesthetics.
+description: Shared foundation for creating a new user-facing surface or making a meaningful change to visual hierarchy, layout, interaction design, accessibility-relevant presentation, or user-facing visual states. Pair with `taste` for marketing, landing, portfolio, or editorial surfaces; pair with `redesign` when materially redesigning an existing interface; use all three for an existing marketing surface. Do not invoke for small styling fixes, copy tweaks, single-property adjustments, or entirely nonvisual work such as data transformations, API clients, state logic, or build configuration.
+allowed-tools:
+  - read
+  - grep
+  - glob
+  - edit
+  - exec
+  - web_search
+  - webfetch
+  - browser_preview
+  - close_browser_preview
+  - ask_user_question
 ---
 
-This skill guides creation of distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. Implement real working code with exceptional attention to aesthetic details and creative choices.
+This skill provides the shared design and implementation foundation for frontend work. Implement real working code with strong aesthetic judgment, accessibility, responsiveness, and attention to project constraints.
+
+## Skill Composition
+
+Apply skills in this order of precedence:
+
+1. User requirements
+2. Existing brand, functionality, accessibility, and project conventions
+3. `redesign` preservation and migration constraints, when applicable
+4. This skill's shared implementation principles
+5. `taste` marketing-specific heuristics, when applicable
+
+Invoke `taste` when the visual design of a landing page, portfolio, editorial page, or other brand-heavy marketing surface is in scope. Invoke `redesign` when the request is to materially redesign an existing interface, not for small corrections inside it. Do not duplicate their specialist audits here.
 
 The user provides frontend requirements: a component, page, application, or interface to build. They may include context about the purpose, audience, or technical constraints.
 
+## Surface Mode
+
+Classify the requested surface by what the user needs to accomplish. The mode controls how expressive or restrained the design should be.
+
+- **Persuade**: The visitor decides and acts. Landing pages, campaigns, pricing, and conversion surfaces can use stronger narrative, imagery, and visual emphasis. Pair with `taste`.
+- **Operate**: The user completes a task. Dashboards, settings, editors, admin tools, and authenticated product UI prioritize familiarity, scanability, consistency, and speed.
+- **Read**: The user needs to understand information. Documentation, articles, guides, and help surfaces prioritize structure, typography, navigation, and comprehension. Apply `taste` only when brand expression is central.
+- **Experience**: The interface presents work or creates an immersive journey. Portfolios, galleries, showcases, and interactive stories can let composition and motion play a larger role. Pair with `taste`.
+
+Choose the mode from the individual surface, not the overall product. A product dashboard is Operate while its public landing page is Persuade. A local component inside an established surface inherits that surface's mode and design system.
+
 ## Design Thinking
 
-Before coding, understand the context and commit to a BOLD aesthetic direction:
+Before coding, understand the context and commit to a clear, mode-appropriate aesthetic direction:
 - **Purpose**: What problem does this interface solve? Who uses it?
-- **Tone**: Commit to a distinct direction: brutally minimal, maximalist chaos, luxury/refined, lo-fi/zine, dark/moody, soft/pastel, editorial/magazine, brutalist/raw, retro-futuristic, handcrafted/artisanal, organic/natural, art deco/geometric, playful/whimsical, industrial/utilitarian, etc. There are infinite varieties to start from and surpass. Use these as inspiration, but the final design should feel singular, with every detail working in service of one cohesive direction.
-- **Constraints**: Technical requirements (framework, performance, accessibility).
-- **Differentiation**: What makes this UNFORGETTABLE? What's the one thing someone will remember?
+- **Tone**: Choose a distinct direction appropriate to the mode and audience: brutally minimal, maximalist chaos, luxury/refined, lo-fi/zine, dark/moody, soft/pastel, editorial/magazine, brutalist/raw, retro-futuristic, handcrafted/artisanal, organic/natural, art deco/geometric, playful/whimsical, industrial/utilitarian, or another grounded direction. The final design should feel cohesive, with every detail serving that direction.
+- **Constraints**: Technical requirements, framework conventions, performance, accessibility, and existing design-system boundaries.
+- **Differentiation**: Decide what should be memorable. In Operate mode, this may be clarity and precision rather than spectacle.
 
-**CRITICAL**: Choose a clear conceptual direction and execute it vigorously. Bold maximalism and refined minimalism both work - the key is intentionality, not intensity.
+**CRITICAL**: Choose a clear conceptual direction and execute it consistently. Intentionality matters more than intensity.
 
 Then implement working code (HTML/CSS/JS, React, Vue, etc.) that is:
 - Production-grade, functional, and responsive
-- Visually striking and memorable
-- Cohesive with a clear aesthetic point-of-view
-- Meticulously refined in every detail
+- Appropriate to the surface mode and usage context
+- Cohesive with a clear aesthetic point of view
+- Carefully refined in spacing, typography, states, and behavior
 
 When modifying an existing product, preserve its design system, typography, interaction conventions, and component library unless redesign is requested. For new designs, choose an aesthetic appropriate to the audience and task. Usability and accessibility take precedence over novelty.
+
+## Operate Mode Discipline
+
+For task-oriented product UI:
+
+- Prefer established interaction patterns over novel controls. Familiarity is a feature when users are trying to complete work.
+- Use one consistent component, icon, typography, and form-control vocabulary across the surface.
+- Keep typography compact and legible. Display fonts and dramatic scale changes rarely belong in controls, labels, or dense data.
+- Use color primarily for actions, selection, status, warnings, and hierarchy rather than decoration.
+- Use motion to communicate feedback, state changes, loading, or spatial relationships. Avoid cinematic page-load sequences and decorative perpetual animation.
+- Provide every applicable component state: default, hover, focus, active, selected, disabled, loading, empty, error, and permission-limited.
+- Let users enter the task quickly. Decoration must not delay, obscure, or compete with the primary workflow.
 
 ## Frontend Aesthetics Guidelines
 
 Focus on:
-- **Typography**: Typography carries the design's singular voice. Choose fonts with interesting personality. Default fonts signal default thinking: skip Arial, Inter, Roboto, system stacks unless it serves the product, brand, performance constraints, or established design system. Font choices should be inseparable from the aesthetic direction. Display type should be expressive, even risky. Body text should be legible, refined. Pair them like actors in a scene. Work the full typographic range: size, weight, case, spacing to establish hierarchy.
-- **Color & Theme**: Commit to a cohesive aesthetic. Palettes should take a clear position: bold and saturated, moody and restrained, or high-contrast and minimal. Lead with a dominant color, punctuate with sharp accents. Avoid timid, non-committal distributions. Use CSS variables for consistency.
-- **Motion**: Use animations for effects and micro-interactions. Prioritize CSS-only solutions for HTML. Use Motion library for React when available. Focus on high-impact moments: one well-orchestrated page load with staggered reveals (animation-delay) creates more delight than scattered micro-interactions. Use scroll-triggering and hover states that surprise. Respect `prefers-reduced-motion`; motion must not be required to understand or operate the interface. 
-- **Spatial Composition**: Unexpected layouts. Asymmetry. Overlap and z-depth. Diagonal flow. Grid-breaking elements. Dramatic scale jumps. Full-bleed moments. Generous negative space OR controlled density.
-- **Backgrounds & Visual Details**: Create atmosphere and depth rather than defaulting to solid colors. Add contextual effects and textures that match the overall aesthetic. Apply creative forms like gradient meshes, noise and grain overlays, geometric patterns, layered transparencies and glassmorphism, dramatic or soft shadows and glows, parallax depth, decorative borders and clip-path shapes, print-inspired textures (halftone, duotone, stipple), knockout typography, and custom cursors.
+- **Typography**: Typography carries the design's voice. Choose fonts with personality when the mode supports it. Skip Arial, Inter, Roboto, and system stacks as reflexive defaults, but keep them when they serve the product, performance constraints, established design system, or Operate mode. Display type may be expressive; body and control text must remain legible. Use size, weight, case, and spacing to establish hierarchy.
+- **Color & Theme**: Commit to a cohesive palette appropriate to the surface. Lead with clear hierarchy and use CSS variables or existing tokens for consistency. Do not force a dramatic palette onto an established or task-oriented product.
+- **Motion**: Add motion only when it communicates hierarchy, feedback, state, or narrative. Prefer CSS for simple effects and use an existing animation library when available. Respect `prefers-reduced-motion`; motion must not be required to understand or operate the interface.
+- **Spatial Composition**: Match composition to the mode. Persuade and Experience may use asymmetry, overlap, dramatic scale, or full-bleed moments. Operate and Read should favor predictable structure and efficient scanning while avoiding unnecessary sameness.
+- **Backgrounds & Visual Details**: Create atmosphere when the surface benefits from it. Use textures, layered transparency, shadows, patterns, or other effects only when they support the chosen direction and remain performant and accessible.
 
 Do not add a font or animation dependency without first checking existing dependencies and project conventions.
 
-Avoid context-free defaults such as reflexively choosing common fonts, purple gradients, predictable layouts, or cookie-cutter components. A common choice is acceptable when it fits the product, brand, constraints, or existing design system.
-INSTEAD: distinctive fonts. Bold, committed palettes. Layouts that surprise. Bespoke details. Every choice rooted in rich context.
+Avoid context-free defaults such as reflexively choosing common fonts, purple gradients, predictable marketing layouts, or cookie-cutter components. A common choice is acceptable when it fits the product, brand, constraints, mode, or existing design system.
 
-Build creatively on the user's intent, and make unexpected choices that feel genuinely designed for the context. Every design should feel distinct. Actively explore the full range: light and dark themes, unexpected font pairings, substantially varied aesthetic directions. Let the specific context drive choices, NOT familiar defaults. 
+Build creatively on the user's intent, but do not confuse novelty with quality. Match implementation complexity to the aesthetic vision and use the least complexity needed to express it.
 
-**IMPORTANT**: Match implementation complexity to the aesthetic vision, but use the least complexity needed to express it. Expressive designs may justify additional visual detail and motion when each element supports the concept, remains performant, and preserves accessibility. Minimalist or refined designs need restraint, elegance, and precision. All designs need careful attention to spacing, typography, and subtle details. Excellence comes from executing the vision well.
+## UI Resilience
 
-Remember: AI is capable of extraordinary creative work. Don't hold back, show what's truly possible, and commit relentlessly to a distinctive and unforgettable vision.
+Design and verify the interface against realistic conditions, not only ideal sample data:
+
+- Test empty, minimal, typical, long, and large-volume content.
+- Check long translations, RTL direction, CJK text, emoji, locale-specific dates and numbers, and text zoom where relevant.
+- Prefer flexible layout and logical CSS properties. Avoid widths and directional assumptions that only work for short English text.
+- Define loading, offline, timeout, validation, authentication, permission, rate-limit, and server-error behavior where the product can encounter them.
+- Preserve user input after recoverable errors and prevent accidental duplicate submissions.
+- Ensure large collections use pagination, incremental loading, virtualization, search, or filtering appropriate to their size.
+- For custom gestures, handle pointer cancellation, lost capture, release outside the control, window blur, touch scrolling, and the next interaction after interruption.
+- Validate untrusted input on the server. Client validation exists for feedback, not as the security boundary.
+
+Test only conditions relevant to the changed surface. Do not add speculative infrastructure or unsupported behavior merely to satisfy a checklist.
+
+## Bounded Visual Verification
+
+Scale verification to the size of the change:
+
+- **New surface or meaningful layout, state, or interaction change**: run the full pass below.
+- **Narrow patch inside an established surface**: inspect only the affected component at the widths where it could plausibly break. One pass; a confirmation pass is needed only if defects were found and fixed.
+- **Change with no rendered effect** (e.g. logic inside a UI file): skip browser inspection entirely and rely on tests, linting, and type checks.
+
+Full pass:
+
+1. Inspect representative desktop and mobile widths together in one visual pass. Include other shipped device classes when relevant.
+2. Combine observed defects into one correction batch rather than repeatedly tweaking one issue at a time.
+3. Run one confirmation pass after corrections.
+4. Stop polishing after the confirmation pass unless defects remain, required verification failed, or the user asks for another iteration.
+
+Also run the project's relevant tests, linting, type checks, and build. Visual inspection complements behavioral verification; it does not replace it.

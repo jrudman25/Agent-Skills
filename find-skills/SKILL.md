@@ -1,6 +1,17 @@
 ---
 name: find-skills
 description: Research, audit, compare, and recommend installable agent skills when the user explicitly asks to find a skill, recommend skills, compare skill options, extend agent capabilities, or decide whether a recurring workflow should become a skill. Do not invoke merely because an ordinary task could theoretically be handled by an installable skill.
+allowed-tools:
+  - read
+  - grep
+  - glob
+  - exec
+  - web_search
+  - webfetch
+  - mcp_list_servers
+  - mcp_list_tools
+  - mcp_call_tool
+  - mcp_read_resource
 triggers: [user, model]
 ---
 

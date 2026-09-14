@@ -7,6 +7,11 @@ allowed-tools:
   - glob
   - exec
   - edit
+  - web_search
+  - webfetch
+  - browser_preview
+  - close_browser_preview
+  - ask_user_question
 triggers: [user, model]
 ---
 
@@ -321,49 +326,18 @@ Apply severity contextually:
 
 Updating `TODO.md` is the only default file mutation allowed during the audit.
 
-Do not modify `TODO.md` when no unresolved findings, status changes, or material
-unverified blockers need to be recorded.
+Do not modify `TODO.md` when no unresolved findings, status changes, or material unverified blockers need to be recorded.
 
-If `TODO.md` exists:
+When an update is required, invoke `update-docs` and follow its canonical `TODO.md` structure.
 
-- Preserve useful existing content and its established format.
 - Add confirmed unresolved findings not already represented.
-- Add unverified release blockers when additional evidence is required.
-- Merge duplicates rather than creating repeated entries.
+- Record material unverified release blockers when additional evidence is required.
 - Include severity, category, affected file or route, and verification criteria where practical.
-- Update stale entries when clear repository evidence shows they are inaccurate.
-- Move completed items to an existing completed section when resolution is verified.
-- Do not delete historical items merely because they are completed or stale.
-
-If `TODO.md` does not exist, create:
-
-```markdown
-# TODO
-
-## Production Blockers
-
-## High Priority
-
-## Medium Priority
-
-## Low Priority
-
-## Unverified
-
-## Completed
-```
-
-Use stable identifiers:
-
-- `[PROD-CRIT-001]`
-- `[PROD-HIGH-001]`
-- `[PROD-MED-001]`
-- `[PROD-LOW-001]`
-- `[PROD-VERIFY-001]`
-
-Inspect existing identifiers before assigning a new one and continue the relevant sequence.
-
-Do not place secret values, private personal data, transient command output, or speculative findings in `TODO.md`.
+- Merge duplicate findings.
+- Update stale entries when repository evidence shows they are inaccurate.
+- Move verified resolutions to the Completed section.
+- Preserve historical entries.
+- Do not include secrets, private personal data, transient command output, or speculative findings.
 
 ## Step 7: Produce the Report
 

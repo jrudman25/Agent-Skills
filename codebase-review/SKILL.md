@@ -7,6 +7,11 @@ allowed-tools:
   - glob
   - exec
   - edit
+  - web_search
+  - webfetch
+  - browser_preview
+  - close_browser_preview
+  - ask_user_question
 triggers: [user, model]
 ---
 
@@ -65,15 +70,22 @@ Look for:
 
 ### Lens B: Security
 
-Look for:
-- **Secrets in code**: API keys, tokens, passwords hardcoded or committed
-- **Input validation**: User-supplied data used without sanitization or schema validation (SQL
-  injection, XSS, path traversal)
-- **Auth gaps**: Unprotected routes, missing role checks, insecure session handling
-- **Dependency risk**: Vulnerabilities supported by configured scanners or authoritative advisories, unsupported runtimes, and concrete compatibility risks. Do not report age alone as a vulnerability.
-- **CORS and headers**: Overly permissive CORS, missing security headers (CSP, HSTS, etc.)
-- **Cryptography**: Weak hashing (MD5, SHA1 for passwords), improper use of JWT (e.g., `alg: none`)
-- **Env handling**: `.env` files committed, env vars not validated at startup
+Trace trust boundaries and verify relevant controls rather than treating this as a generic checklist. Look for:
+
+- **Secrets and sensitive data**: Keys, tokens, passwords, private data, or internal details exposed through source control, browser bundles, logs, errors, fixtures, caches, or metadata
+- **Input and output boundaries**: Missing server-side validation, unsafe output encoding, SQL injection, XSS, path traversal, command injection, unsafe deserialization, and malformed external responses
+- **Authentication and sessions**: Unprotected routes, session fixation, weak cookie settings, insecure account recovery, missing reauthentication for sensitive actions, and unsafe token handling
+- **Authorization**: Missing object-level, tenant-level, ownership, role, database, or service-boundary checks; never treat a hidden client control as authorization
+- **Request forgery and redirects**: CSRF, SSRF, open redirects, untrusted callback URLs, and insufficient outbound-request restrictions
+- **Files and content**: Unsafe uploads, filenames, content types, storage permissions, downloads, image processing, and user-supplied rich content
+- **Webhooks and repeated work**: Missing signature verification, replay protection, idempotency, duplicate-processing controls, and timestamp tolerance
+- **Abuse and resource controls**: Missing rate limits, quotas, pagination, size limits, or cost controls on public, expensive, or privileged operations
+- **Browser and transport policy**: Overly permissive CORS, CSP, framing, referrer policy, HSTS, mixed content, and cache policy where applicable
+- **Cryptography**: Weak password hashing, inappropriate general-purpose hashes, insecure randomness, invalid JWT assumptions, or custom cryptographic protocols
+- **Environment and deployment boundaries**: Committed environment files, missing startup validation, debug behavior in production, excessive database privileges, and unsafe row-level-security or service-role usage
+- **Dependency and supply-chain risk**: Findings supported by configured scanners, authoritative advisories, unsupported runtimes, install scripts, or concrete compatibility evidence. Do not report age alone as a vulnerability.
+
+For a security-focused review, follow relevant flows end to end and state which trust boundaries were not verified. Never print secret values.
 
 ### Lens C: Performance
 
@@ -100,96 +112,69 @@ Do not recommend repository/service layers merely because they are absent. Requi
 
 ---
 
-## Step 4: Synthesize and Output
+## Step 4: Run Bounded Verification
 
-Produce a **priority-ordered action list** using this format:
+Discover and run existing checks relevant to the review scope:
 
----
+- Behavior-focused tests
+- Type checking
+- Linting
+- Production build
+- Backend tests or static analysis
+- Configured dependency and security scanners
+- Focused runtime or browser checks when source inspection cannot verify behavior
 
-### 🔴 Critical — Fix Immediately
+Run focused checks before broad suites. Do not install dependencies, change versions, alter configuration, or bypass controls merely to make verification run.
 
-Issues that are security vulnerabilities, data loss risks, or will cause production failures.
-
-**[CRIT-1] [Short title]**
-- **File**: `path/to/file.ts` (line N if known)
-- **Issue**: What is wrong and why it matters.
-- **Fix**: Concrete recommendation. Include a code snippet if it aids clarity.
-
-*(Repeat for each critical issue)*
-
----
-
-### 🟠 High — Fix Soon
-
-Issues that meaningfully degrade reliability, performance, or maintainability. Not on fire, but should not be left for long.
-
-**[HIGH-1] [Short title]**
-- **File**: `path/to/file.ts`
-- **Issue**: What is wrong.
-- **Fix**: Concrete recommendation.
-
-*(Repeat for each high issue)*
+Report each attempted check as `PASS`, `FAIL`, `BLOCKED`, or `NOT RUN`, with a concise reason. Distinguish pre-existing failures from issues introduced by current work when evidence permits. Verification supports the review but does not replace code-path analysis.
 
 ---
 
-### 🟡 Medium — Address in Next Refactor
-
-Code quality, architecture, and consistency issues. Won't cause incidents but accumulate into
-maintenance burden.
-
-**[MED-1] [Short title]**
-- **File**: `path/to/file.ts`
-- **Issue**: What is wrong.
-- **Fix**: Concrete recommendation.
-
-*(Repeat for each medium issue)*
-
----
-
-### 🔵 Low — Nice to Have
-
-Minor polish: naming, dead code, minor inconsistencies. Fine to batch these or ignore if time is short.
-
-**[LOW-1] [Short title]**
-- **File**: `path/to/file.ts`
-- **Issue**: What is wrong.
-- **Fix**: Concrete recommendation.
-
-*(Repeat for each low issue)*
-
----
-
-### 🟢 Completed — Verified Resolutions
-
-Items that we have completed from the to-do list.
-
-**[RESOLVED] [CRIT] [Short title]**
-- **File**: `path/to/file.ts`
-- **Issue**: What was wrong.
-- **Resolution**: What was done to resolve the issue.
-
-*(Repeat for each resolved issue, order from CRIT on top to LOW on bottom)*
-
----
+## Step 5: Record Detailed Findings
 
 Updating `TODO.md` is intentional behavior and is the only default file mutation performed by this skill.
- 
-If `TODO.md` exists:
- 
-- Preserve useful existing content and follow its established format where practical.
-- Add confirmed unresolved findings that are not already represented.
-- Add a severity label, affected file, and concrete completion criteria to new findings.
-- Merge duplicate items rather than adding repeated findings.
-- Move clearly verified completed items to the Completed section.
-- Mark clearly invalid or superseded items as `[STALE]` with an explanation.
-- Do not delete historical items.
- 
-If `TODO.md` does not exist, create it using the severity sections from this report format. Include only confirmed findings and explicitly labeled items requiring verification. Do not add generic, speculative, or unsupported work.
 
-### Summary
+When findings require a `TODO.md` update, invoke `update-docs` and follow its canonical structure. Treat `TODO.md` as the authoritative detailed review record.
 
-End with a brief paragraph (3–5 sentences) characterizing the overall state of the codebase:
-what is working well, what the dominant risk areas are, and the single most impactful thing to address first.
+- Add only confirmed unresolved findings not already represented.
+- Record the evidence, impact, affected files, recommended fix, and verification criteria there.
+- Merge duplicate findings.
+- Move verified completed items to the Completed section.
+- Mark invalid or superseded items as `[STALE]` with an explanation.
+- Preserve historical items.
+
+Do not repeat the full finding descriptions or fixes in the chat response.
+
+## Step 6: Produce a Concise Chat Summary
+
+Return a short, priority-ordered summary using this format:
+
+```md
+### Review summary
+
+[One sentence describing the overall state and dominant risk.]
+
+**Findings:** N critical, N high, N medium, N low
+
+- **Critical:** `[CRIT-1] Short title` (`path/to/file.ts:line`)
+- **High:** `[HIGH-1] Short title` (`path/to/file.ts:line`)
+- **Medium:** `[MED-1] Short title` (`path/to/file.ts:line`)
+- **Low:** `[LOW-1] Short title` (`path/to/file.ts:line`)
+
+**Verification:** [Concise PASS, FAIL, BLOCKED, and NOT RUN results.]
+
+**Top priority:** [The single most important next action.]
+
+**Scope:** [What was reviewed or sampled, and what was out of scope.]
+
+**Documentation:** Detailed findings were recorded in `TODO.md`.
+```
+
+- Omit empty severity lines.
+- Keep each listed finding to its identifier, title, and primary location.
+- Include all finding titles when there are ten or fewer. For larger reviews, list the ten highest-priority findings and state that the remainder are in `TODO.md`.
+- Do not include code snippets, full explanations, fixes, or completed-item history in chat unless the user asks.
+- If no documentation update was needed, state that `TODO.md` was not modified.
 
 ---
 
@@ -199,5 +184,5 @@ what is working well, what the dominant risk areas are, and the single most impa
 - **Be honest.** If something is solid, say so. Do not pad the list with non-issues to appear thorough.
 - **Scope clearly.** If you sampled rather than read everything, say so in the output: "Based on review of X, Y, and Z — full review of [area] was out of scope."
 - **Limit mutations.** Do not modify application code during the review. Updating or creating `TODO.md` as specified above is the only default file mutation.
-- **No inline code comments.** Findings belong in the report and `TODO.md`, not as comments inserted into application code.
+- **No inline code comments.** Keep detailed findings in `TODO.md` and the concise index in the chat report, not as comments inserted into application code.
 - **Adjust for stack.** For TypeScript projects, check for `any`, missing zod/validation, and improper use of `as`. For Go, check for ignored errors, goroutine leaks, and missing context cancellation. For React/Next.js, check for missing Suspense boundaries, improper data fetching patterns, and client/server component misuse.

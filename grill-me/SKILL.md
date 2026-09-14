@@ -1,42 +1,48 @@
 ---
 name: grill-me
-description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+description: Stress-test a plan, decision, or idea through structured questioning. Use only when the user explicitly asks to be grilled, challenged, or interviewed about their reasoning.
+allowed-tools:
+  - read
+  - grep
+  - glob
+  - web_search
+  - webfetch
+  - ask_user_question
 triggers: [user, model]
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+Interview the user until the material decisions, assumptions, and risks are understood. Map the discussion as a decision tree: each open decision depends on prerequisites that must be settled first.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask up to 3-5 of the highest-leverage questions currently on the frontier: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Work in rounds. The frontier is the set of high-leverage questions whose prerequisites are already settled. Ask 1-4 related frontier questions per round, give a concise recommended answer for each, then wait for the user's response.
 
-Defer lower-impact branches until they become relevant. Match interview depth to the stakes and scope of the decision.
+Defer lower-impact branches until they become relevant. Match depth to the stakes and scope. Do not ask a question whose answer depends on another question that is still open in the same round.
 
-Format a round like so:
+Use the structured question tool when discrete choices will help. Use plain conversational questions when nuance matters more than predefined options.
 
-```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+Format manual questions like this:
 
-➡️ <your recommended answer>
+```md
+**Q1: [Question title]**
 
----
+[Question and relevant choices or tradeoffs.]
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
-
-➡️ <your recommended answer>
+**Recommendation:** [Recommended answer and brief rationale.]
 ```
 
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
+After each response, recompute the frontier. Do not repeat settled questions or continue questioning merely to appear thorough.
 
-Use tools only to investigate facts. Do not edit files, mutate local or remote state, or implement the resulting plan while conducting the interview. Use a subagent only when investigation is broad, independent, and genuinely benefits from parallel work.
+Use tools only for read-only fact-finding that materially affects the decision. Do not edit files, execute commands, mutate local or remote state, install anything, or use subagents during the interview.
 
-The user may say "enough," "summarize," or "make reasonable assumptions" at any time. When they do, stop questioning and produce the current decision summary, clearly labeling unresolved assumptions.
+The user may say "enough," "summarize," or "make reasonable assumptions" at any time. Stop questioning immediately and produce the current decision summary, clearly labeling unresolved assumptions.
 
-The session is done when every material branch has been addressed. List low-impact branches and unresolved assumptions in the final summary rather than extending the interview indefinitely.
+Finish when every material branch has been addressed. Put low-impact branches and unresolved assumptions in the final summary instead of extending the interview indefinitely.
 
 Conclude with:
+
 - Decisions made
 - Rationale and important tradeoffs
 - Assumptions
 - Remaining risks or open questions
 - Recommended next action
 
-Do not implement anything until the user explicitly approves the summary.
+Do not implement the resulting plan until the user explicitly approves the summary or separately requests implementation.
