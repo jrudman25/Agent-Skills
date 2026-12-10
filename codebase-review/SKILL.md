@@ -1,21 +1,18 @@
 ---
 name: codebase-review
-description: Perform a thorough codebase review covering code quality, security vulnerabilities, performance, and architecture. Use this skill whenever the user asks to "review the codebase", "check the code", "audit the repo", "look for issues", "do a code review", or any similar request — even if phrased casually like "can you look over this?" For requests about launch, deployment, shipping, or production-readiness verdicts, use `production-ready` instead. Also trigger when the user asks about specific problem areas like "are there any security issues?" or "is the architecture solid?". If the user specifies a focus area, apply only the relevant lenses and note explicitly that the rest of the codebase was out of scope. Update or create TODO.md with unresolved findings, but ask before modifying application code or infrastructure. Output is a priority-ordered action list grouped by severity. Do not use for agent skill discovery, comparison, or auditing; use `find-skills` instead.
+description: "Review a codebase for quality, security, performance, and architecture issues when the user asks for a review or audit. Use `production-ready` for launch or deployment readiness."
 allowed-tools:
-  - read
-  - grep
-  - glob
-  - exec
-  - edit
   - web_search
-  - webfetch
-  - browser_preview
-  - close_browser_preview
-  - ask_user_question
+permissions:
+  allow:
+    - Write(TODO.md)
+    - Write(**/TODO.md)
 triggers: [user, model]
 ---
 
 Perform a systematic review of a codebase and produce a **priority-ordered action list** grouped by severity. This skill is optimized for full-stack web applications (TypeScript/Go/React/Next.js/PostgreSQL/Redis) but applies to any project type.
+
+Do not use this skill for production-launch readiness; use `production-ready`. Do not use it for agent-skill discovery, comparison, or auditing; use `find-skills`.
 
 ---
 
@@ -180,7 +177,7 @@ Return a short, priority-ordered summary using this format:
 
 ## Behavior Rules
 
-- **Be specific.** Every finding must reference a file. Avoid generic advice like "add more tests" unless you have observed a concrete gap.
+- **Be specific.** Every finding must cite concrete evidence: a file and line, configuration reference, route, command result, platform surface, or other verifiable observation. Avoid generic advice like "add more tests" unless you have observed a concrete gap.
 - **Be honest.** If something is solid, say so. Do not pad the list with non-issues to appear thorough.
 - **Scope clearly.** If you sampled rather than read everything, say so in the output: "Based on review of X, Y, and Z — full review of [area] was out of scope."
 - **Limit mutations.** Do not modify application code during the review. Updating or creating `TODO.md` as specified above is the only default file mutation.

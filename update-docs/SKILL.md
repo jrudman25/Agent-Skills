@@ -1,11 +1,14 @@
 ---
 name: update-docs
-description: Update relevant project documentation such as `README.md`, `AGENTS.md`, and `TODO.md` from verified repository state while preserving useful existing content. This skill is the canonical owner of `TODO.md` structure.
-allowed-tools:
-  - read
-  - grep
-  - glob
-  - edit
+description: "Update relevant project documentation such as `README.md`, `AGENTS.md`, and `TODO.md` from verified repository state while preserving useful existing content. This skill is the canonical owner of `TODO.md` structure."
+permissions:
+  allow:
+    - Write(TODO.md)
+    - Write(**/TODO.md)
+    - Write(README.md)
+    - Write(**/README.md)
+    - Write(AGENTS.md)
+    - Write(**/AGENTS.md)
 triggers: [user, model]
 ---
 
@@ -51,7 +54,7 @@ Do not repeat generic agent behavior or volatile session details.
 
 ## `TODO.md`
 
-`TODO.md` is the active project task and findings record. This skill is the canonical source for its structure. Other skills should delegate creation and formatting here rather than defining their own templates.
+`TODO.md` is the active local project task and findings record. This skill is the canonical source for its structure. Other skills should delegate creation and formatting here rather than defining their own templates. `TODO.md` is working documentation for the user and agents, not public project documentation. Unless the user asks to publish it, keep it untracked; in a Git worktree, ensure `/TODO.md` is listed in `.git/info/exclude`. That exclusion is local to the current clone, is not committed or shared, and applies only while `TODO.md` is untracked. If `TODO.md` is already tracked or appears in repository history, report that instead of assuming the exclude rule hides it.
 
 Before updating `TODO.md`:
 
@@ -125,7 +128,7 @@ Minor polish, naming, dead code, or small inconsistencies that can be safely def
 
 Items completed and independently verified.
 
-**[RESOLVED] [CRIT] [Short title]**
+**[RESOLVED] [CRIT-1] [Short title]**
 - **Location**: `path/to/file.ts` (line N if known) or platform such as `Supabase`
 - **Issue**: What was wrong.
 - **Resolution**: What changed and how the resolution was verified.

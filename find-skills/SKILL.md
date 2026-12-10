@@ -1,17 +1,8 @@
 ---
 name: find-skills
-description: Research, audit, compare, and recommend installable agent skills when the user explicitly asks to find a skill, recommend skills, compare skill options, extend agent capabilities, or decide whether a recurring workflow should become a skill. Do not invoke merely because an ordinary task could theoretically be handled by an installable skill.
+description: "Research, compare, recommend, or audit agent skills when the user explicitly asks about skill discovery, selection, extension, or configuration."
 allowed-tools:
-  - read
-  - grep
-  - glob
-  - exec
   - web_search
-  - webfetch
-  - mcp_list_servers
-  - mcp_list_tools
-  - mcp_call_tool
-  - mcp_read_resource
 triggers: [user, model]
 ---
 
@@ -71,6 +62,8 @@ Before searching externally:
 
 Do not recommend a new skill when an existing skill or rule already covers the
 workflow adequately.
+
+When auditing installed local skills rather than external candidates, evaluate trigger scope, frontmatter validity, permission scope, harness compatibility, overlap, and internal clarity. Provenance, installation-safety, and bundled-script inspection apply only to external candidates.
 
 ## Step 3: Search Relevant Sources
 

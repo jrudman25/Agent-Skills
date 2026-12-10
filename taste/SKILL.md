@@ -1,23 +1,16 @@
 ---
 name: taste
-description: Marketing-design specialist for creating or meaningfully changing the visual design of landing pages, portfolios, editorial pages, and other brand-heavy web surfaces, or when the user explicitly asks for stronger creative direction. Use with `frontend-design`; when modifying an existing surface, also use `redesign`. Do not use for dashboards, admin tools, dense product UI, bug fixes, copy or wiring changes that keep the current design, or nonvisual frontend work.
+description: "Apply marketing-specific visual direction to landing pages, portfolios, editorial pages, and other brand-heavy surfaces. Use with `frontend-design`."
 allowed-tools:
-  - read
-  - grep
-  - glob
-  - edit
-  - exec
   - web_search
-  - webfetch
-  - browser_preview
-  - close_browser_preview
-  - ask_user_question
 triggers: [user, model]
 ---
 
 # Taste: Marketing Design Specialist
 
 Use this skill as the marketing-specific aesthetic layer on top of `frontend-design`. It does not own framework selection, dependency installation, application architecture, or redesign preservation.
+
+Do not use this skill for bug fixes, copy or wiring changes that preserve the current design, dashboards, admin tools, dense product UI, or nonvisual frontend work.
 
 Apply instructions in this order of precedence:
 
@@ -202,4 +195,4 @@ Run only the checks the change could plausibly affect, in one bounded visual pas
 - [ ] Visible copy is truthful, grammatical, specific, and consistent.
 - [ ] Relevant tests, type checks, linting, build, and browser verification passed or any blockers were reported.
 
-Use `frontend-design`'s bounded visual verification process. Fix observed defects in one batch, perform at most one confirmation pass, and stop unless defects remain or the user requests another iteration.
+Use `frontend-design`'s bounded visual verification process. Fix observed defects in one batch, perform one confirmation pass, and stop unless defects remain or the user requests another iteration.

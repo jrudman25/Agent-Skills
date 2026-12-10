@@ -1,23 +1,16 @@
 ---
 name: redesign
-description: Workflow and preservation specialist for redesigning an existing website or application: materially changing the visual design, layout, interaction patterns, or user experience of a page or surface without breaking its brand, functionality, routes, analytics, or accessibility. Use with `frontend-design` for all redesigns, and also use `taste` for existing brand-heavy marketing surfaces. Do not invoke for bug fixes, copy edits, small single-component styling corrections, or nonvisual refactoring that preserves the current interface.
+description: "Redesign an existing interface while preserving its brand, behavior, routes, analytics, accessibility, and other user-approved boundaries. Use with `frontend-design`."
 allowed-tools:
-  - read
-  - grep
-  - glob
-  - edit
-  - exec
   - web_search
-  - webfetch
-  - browser_preview
-  - close_browser_preview
-  - ask_user_question
 triggers: [user, model]
 ---
 
 # Redesign Workflow
 
 This skill owns discovery, preservation, change planning, and migration safety for existing interfaces. It does not define a competing visual style: use `frontend-design` for shared design principles and `taste` for marketing-specific aesthetic guidance.
+
+Do not invoke this skill for bug fixes, copy edits, small single-component styling corrections, or nonvisual refactoring that preserves the current interface.
 
 Apply skills in this order of precedence:
 
@@ -111,9 +104,9 @@ Match the depth of verification to the approved classification. A Refinement tou
 - Exercise every changed journey and interaction state.
 - Check keyboard operation, focus visibility, semantic structure, contrast, and reduced motion.
 - Confirm preserved routes, analytics hooks, form contracts, content, and behavior still match the baseline.
-- When a rendered surface is available, capture or inspect representative before-state evidence.
+- Compare the result against the representative before-state evidence recorded during the baseline step.
 - Inspect the completed desktop and mobile layouts together in one pass, including tablet or other shipped device classes when relevant.
-- Batch the observed corrections, then perform at most one confirmation pass.
+- Batch the observed corrections, then perform one confirmation pass.
 - Stop visual polishing after confirmation unless defects remain, required verification failed, or the user asks for another iteration.
 - Use browser preview or existing visual-regression tooling when available.
 

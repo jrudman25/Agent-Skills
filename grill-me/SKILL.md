@@ -1,13 +1,14 @@
 ---
 name: grill-me
-description: Stress-test a plan, decision, or idea through structured questioning. Use only when the user explicitly asks to be grilled, challenged, or interviewed about their reasoning.
+description: "Stress-test a plan, decision, or idea through structured questioning when the user explicitly asks to be grilled or challenged."
 allowed-tools:
-  - read
-  - grep
-  - glob
   - web_search
-  - webfetch
-  - ask_user_question
+permissions:
+  deny:
+    - edit
+    - write
+    - exec
+    - mcp__*
 triggers: [user, model]
 ---
 

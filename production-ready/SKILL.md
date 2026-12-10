@@ -1,17 +1,12 @@
 ---
 name: production-ready
-description: Audit a web application for production readiness across correctness, security, privacy, data integrity, reliability, observability, performance, accessibility, public-site integrity, SEO, and operations. Use when the user asks whether an app is ready to ship, deploy, launch, or run in production. Update or create TODO.md with unresolved findings, but ask before modifying application code or infrastructure.
+description: "Audit whether a web application is ready to ship, deploy, launch, or run in production."
 allowed-tools:
-  - read
-  - grep
-  - glob
-  - exec
-  - edit
   - web_search
-  - webfetch
-  - browser_preview
-  - close_browser_preview
-  - ask_user_question
+permissions:
+  allow:
+    - Write(TODO.md)
+    - Write(**/TODO.md)
 triggers: [user, model]
 ---
 

@@ -1,20 +1,14 @@
 ---
 name: frontend-design
-description: Shared foundation for creating a new user-facing surface or making a meaningful change to visual hierarchy, layout, interaction design, accessibility-relevant presentation, or user-facing visual states. Pair with `taste` for marketing, landing, portfolio, or editorial surfaces; pair with `redesign` when materially redesigning an existing interface; use all three for an existing marketing surface. Do not invoke for small styling fixes, copy tweaks, single-property adjustments, or entirely nonvisual work such as data transformations, API clients, state logic, or build configuration.
+description: "Create or materially change the visual design, layout, interaction states, or accessibility-relevant presentation of a user-facing surface."
 allowed-tools:
-  - read
-  - grep
-  - glob
-  - edit
-  - exec
   - web_search
-  - webfetch
-  - browser_preview
-  - close_browser_preview
-  - ask_user_question
+triggers: [user, model]
 ---
 
 This skill provides the shared design and implementation foundation for frontend work. Implement real working code with strong aesthetic judgment, accessibility, responsiveness, and attention to project constraints.
+
+Do not invoke this skill for bug fixes, copy edits, small single-component styling corrections, or nonvisual refactoring that preserves the current interface.
 
 ## Skill Composition
 
