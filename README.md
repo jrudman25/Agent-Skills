@@ -1,5 +1,5 @@
 # Agent-Skills
-The AI agent skills and global rules file I actually use. I use Devin Desktop, so these skills live at `~\APPDATA\roaming\devin\skills`. The included `AGENTS.md` is my global rules file, and it lives at `~\APPDATA\roaming\devin`.
+The AI agent skills and global rules file I actually use. I use Devin Desktop, so these skills live at `~\APPDATA\Roaming\devin\skills`. The included `AGENTS.md` is my global rules file, and it lives at `~\APPDATA\Roaming\devin`.
 
 ### `codebase-review`
 Performs a thorough codebase review covering code quality, security vulnerabilities, performance, and architecture. Does not cover requests about launch, deployment, shipping, or production-readiness verdicts, use `production-ready` for these questions instead. Output is a priority-ordered action list (`TODO.md`) grouped by severity; no code is changed unless specified.
