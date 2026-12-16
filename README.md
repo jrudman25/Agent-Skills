@@ -1,6 +1,6 @@
 # Agent-Skills
 
-A collection of Devin agent skills and a global `AGENTS.md` rules file.
+A collection of Devin agent skills and a global `AGENTS.md` rules file used in my own setup.
 
 ## Repository layout
 
@@ -19,6 +19,10 @@ skills/
 ```
 
 The root `AGENTS.md` is an opinionated global rules file. When this repository is installed as a plugin, Devin also loads that file as always-on plugin rules.
+
+`AGENTS.md` is specific to my setup and preferences. Review and adapt it before using it; installing it as-is may change your agent's behavior in ways you do not expect.
+
+When installing skills individually, note that some skills reference other skills. Install the referenced skills as well, or adjust those references for your setup.
 
 ## Installation
 
@@ -53,7 +57,7 @@ Aids the creation of distinctive, production-grade frontend interfaces with high
 Has an agent ask a flurry of questions to ensure user intent is understood. Will grill the user relentlessly about a plan, decision, or idea. Reduces the likelihood that the user and agent are on different pages and work has to be undone. No code is changed unless directly specified.
 
 ### `production-ready`
-Audits a web application for production readiness across correctness, security, privacy, data integrity, reliability, observability, performance, accessibility, public-site integrity, SEO, and operations. This skill is long and will likely burn a lot of usage, so use sparingly and only when you really need to do a thorough production-readiness check. Output is a priority-ordered action list grouped by severity; no code is changed unless directly specified. Output is a priority-ordered action list (`TODO.md`) grouped by severity; no code is changed unless specified.
+Audits a web application for production readiness across correctness, security, privacy, data integrity, reliability, observability, performance, accessibility, public-site integrity, SEO, and operations. This skill is long and will likely burn a lot of usage, so use sparingly and only when you really need to do a thorough production-readiness check. Output is a priority-ordered action list (`TODO.md`) grouped by severity; no code is changed unless directly specified.
 
 ### `update-docs`
 Update relevant project documentation such as `README.md`, `AGENTS.md`, and `TODO.md` from verified repository state while preserving useful existing content. Will not update application code, only documentation.
