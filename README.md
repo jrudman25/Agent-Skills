@@ -1,5 +1,44 @@
 # Agent-Skills
-The AI agent skills and global rules file I actually use. I use Devin Desktop, so these skills live at `~\APPDATA\Roaming\devin\skills`. The included `AGENTS.md` is my global rules file, and it lives at `~\APPDATA\Roaming\devin`.
+
+A collection of Devin agent skills and a global `AGENTS.md` rules file.
+
+## Repository layout
+
+Skills use the bare skills-plugin layout:
+
+```text
+skills/
+  codebase-review/SKILL.md
+  find-skills/SKILL.md
+  frontend-design/SKILL.md
+  grill-me/SKILL.md
+  production-ready/SKILL.md
+  redesign/SKILL.md
+  taste/SKILL.md
+  update-docs/SKILL.md
+```
+
+The root `AGENTS.md` is an opinionated global rules file. When this repository is installed as a plugin, Devin also loads that file as always-on plugin rules.
+
+## Installation
+
+Install all skills as a Devin plugin:
+
+```bash
+devin plugins install jrudman25/Agent-Skills
+```
+
+To install individual skills manually, copy their `skills/<name>` directories into the Devin skills directory:
+
+- Windows: `%APPDATA%\devin\skills`
+- macOS/Linux: `~/.config/devin/skills`
+
+To use the global rules file without installing the plugin, copy `AGENTS.md` to:
+
+- Windows: `%APPDATA%\devin\AGENTS.md`
+- macOS/Linux: `~/.config/devin/AGENTS.md`
+
+## Skills
 
 ### `codebase-review`
 Performs a thorough codebase review covering code quality, security vulnerabilities, performance, and architecture. Does not cover requests about launch, deployment, shipping, or production-readiness verdicts, use `production-ready` for these questions instead. Output is a priority-ordered action list (`TODO.md`) grouped by severity; no code is changed unless specified.
