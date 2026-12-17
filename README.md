@@ -1,12 +1,13 @@
 # Agent-Skills
 
-A collection of Devin agent skills and a global `AGENTS.md` rules file used in my own setup.
+A collection of Devin agent skills and an optional cloud-only rules plugin.
 
 ## Repository layout
 
-Skills use the bare skills-plugin layout:
+The repository contains two Devin plugins:
 
 ```text
+.devin-plugin/plugin.json
 skills/
   codebase-review/SKILL.md
   find-skills/SKILL.md
@@ -16,31 +17,40 @@ skills/
   redesign/SKILL.md
   taste/SKILL.md
   update-docs/SKILL.md
+agent-rules/
+  .devin-plugin/plugin.json
+  AGENTS.md
 ```
 
-The root `AGENTS.md` is an opinionated global rules file. When this repository is installed as a plugin, Devin also loads that file as always-on plugin rules.
+- `agent-skills` provides the skills under `skills/` and is not platform-restricted.
+- `agent-rules` provides an opinionated `AGENTS.md` for Devin Cloud sessions only (`platforms: ["cloud"]`).
 
-`AGENTS.md` is specific to my setup and preferences. Review and adapt it before using it; installing it as-is may change your agent's behavior in ways you do not expect.
+Local sessions continue to use their normal global and project `AGENTS.md` files; the `agent-rules` plugin does not load locally.
 
-When installing skills individually, note that some skills reference other skills. Install the referenced skills as well, or adjust those references for your setup.
+The cloud rules are specific to my setup and preferences. Review and adapt them before installing the rules plugin; installing it as-is may change your agent's behavior in ways you do not expect.
+
+Some skills reference other skills. When installing skills individually, install the referenced skills as well or adjust those references for your setup.
 
 ## Installation
 
-Install all skills as a Devin plugin:
+Install the skills plugin:
 
 ```bash
 devin plugins install jrudman25/Agent-Skills
 ```
 
+Optionally install the cloud-only rules plugin:
+
+```bash
+devin plugins install jrudman25/Agent-Skills#agent-rules
+```
+
+You can also add either source through **Customize → Plugins → Add plugin → From repository**. For the rules plugin, use `agent-rules` as the repository subdirectory.
+
 To install individual skills manually, copy their `skills/<name>` directories into the Devin skills directory:
 
 - Windows: `%APPDATA%\devin\skills`
 - macOS/Linux: `~/.config/devin/skills`
-
-To use the global rules file without installing the plugin, copy `AGENTS.md` to:
-
-- Windows: `%APPDATA%\devin\AGENTS.md`
-- macOS/Linux: `~/.config/devin/AGENTS.md`
 
 ## Skills
 

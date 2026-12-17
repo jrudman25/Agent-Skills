@@ -1,0 +1,7 @@
+{
+  "name": "agent-rules",
+  "version": "1.0.0",
+  "description": "Personal rules for Devin Cloud sessions",
+  "platforms": ["cloud"],
+  "skills": []
+}
